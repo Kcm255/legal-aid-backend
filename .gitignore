@@ -1,0 +1,37 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local Python environments
+venv/
+.venv/
+env/
+*.egg-info/
+
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Runtime data and generated files
+uploads/
+latest_jobs.json
+*.log
+
+# Local databases and vector stores
+*.db
+*.db-shm
+*.db-wal
+chroma_db/
+
+# Tooling / OS files
+.coverage
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -38,6 +38,11 @@ def translate_summary():
 
     original = json.loads(row["result_json"])
 
+    if original.get("summary_mode") == "offline" or original.get("model_available") is False:
+        return jsonify({
+            "error": "Model not available. Translation is unavailable for this summary."
+        }), 503
+
     # Build a slim payload — only the fields we want translated
     translatable = {
         "document_type": original.get("document_type", ""),

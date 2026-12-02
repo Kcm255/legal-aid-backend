@@ -4,6 +4,8 @@ Follow-up Q&A grounded in retrieved legal context and original document.
 """
 from flask import Blueprint, request, jsonify
 from ai.processor import answer_followup
+from database.db import get_connection
+import json
 
 chat_bp = Blueprint("chat", __name__)
 
@@ -27,6 +29,17 @@ def chat():
         return jsonify({"error": "session_id is required"}), 400
     if language not in ["en", "hi", "mr"]:
         language = "en"
+
+    # Offline summaries are intentionally summary-only. Do not attempt a
+    # second Qwen request for follow-up questions when the model is down.
+    conn = get_connection()
+    row = conn.execute("SELECT result_json FROM jobs WHERE id=?", (job_id,)).fetchone()
+    if row and row["result_json"]:
+        result = json.loads(row["result_json"])
+        if result.get("summary_mode") == "offline" or result.get("model_available") is False:
+            return jsonify({
+                "error": "Model not available. Only the OCR/rule-based summary is available right now."
+            }), 503
 
     try:
         answer = answer_followup(question, job_id, session_id, language)
