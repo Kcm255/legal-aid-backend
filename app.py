@@ -20,6 +20,7 @@ def create_app() -> Flask:
         "http://127.0.0.1:5174",
         "https://legal-aid-amber.vercel.app",
         "https://legal-aid-frontend-uri44el5j-krishmehta9845-gmailcoms-projects.vercel.app",
+        "https://legal-aid-frontend-eight.vercel.app",
         re.compile(r"chrome-extension://.*") # Allows requests from your browser extension
     ]}})
 
